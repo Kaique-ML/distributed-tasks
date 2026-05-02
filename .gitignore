@@ -1,0 +1,43 @@
+# --- Python ---
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Variáveis de Ambiente (Segurança) ---
+.env
+
+# --- Celery & Logs ---
+celerybeat-schedule
+*.log
+
+# --- Docker ---
+.docker/
+# Se usares volumes locais para base de dados, ignora-os:
+docker_data/
+
+# --- IDEs ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Dados e Relatórios Temporários ---
+# Ignora PDFs gerados durante os testes do projeto 9 e 11
+*.pdf
+data/processed/
+data/raw/
+temp_data/
+
+# --- Kafka / Zookeeper ---
+# Caso corras localmente fora do Docker
+logs/
