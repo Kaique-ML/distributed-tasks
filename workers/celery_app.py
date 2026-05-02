@@ -2,11 +2,14 @@
 from celery import Celery
 import os
 
+# No Docker, o padrão deve ser redis://redis:6379/0
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
+
 app = Celery(
     "distributed_tasks",
-    broker=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
-    backend=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
-    include=["workers.tasks.email_tasks", "workers.tasks.report_tasks", "workers.tasks.notify_tasks"],
+    broker=REDIS_URL,
+    backend=REDIS_URL,
+    include=["workers.tasks.email_tasks", "workers.tasks.report_tasks"],
 )
 
 app.conf.update(
@@ -18,6 +21,5 @@ app.conf.update(
     task_routes={
         "workers.tasks.email_tasks.*": {"queue": "email"},
         "workers.tasks.report_tasks.*": {"queue": "reports"},
-        "workers.tasks.notify_tasks.*": {"queue": "notifications"},
     },
 )

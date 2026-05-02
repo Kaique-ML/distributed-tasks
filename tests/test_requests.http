@@ -1,0 +1,37 @@
+### Distributed Tasks API — Requisições de Teste
+
+@baseUrl = http://localhost:8000
+
+### 1. Health Check
+GET {{baseUrl}}/health
+
+###
+
+### 2. Disparar e-mails em massa
+POST {{baseUrl}}/email/send-bulk
+Content-Type: application/json
+
+{
+  "recipients": ["teste1@email.com", "teste2@email.com", "gabriel@teste.com"],
+  "template": "welcome",
+  "subject": "Bem-vindo à plataforma!"
+}
+
+###
+
+### 3. Verificar status de uma task
+# Substitua TASK_ID pelo id retornado na requisição acima
+GET {{baseUrl}}/tasks/TASK_ID
+
+###
+
+### 4. Gerar relatório
+POST {{baseUrl}}/reports/generate
+Content-Type: application/json
+
+{
+  "name": "relatorio_vendas_semanal",
+  "data_source": "vendas_table"
+}
+
+###
